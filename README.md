@@ -1,6 +1,7 @@
 # Extreme Value Analysis for weather events
 
-I got the idea for this project after watching the Veritasium video on extreme events, which shows how statistics can be used to estimate the chance of events bigger than anything recorded so far. This notebook applies that idea to real UK coastal data.
+I got the idea for this project after watching the Veritasium video on extreme events, which shows how statistics can be used to estimate the chance of events bigger than anything recorded so far. 
+This notebook applies that idea to real UK coastal data.
 
 `Code.ipynb` fits a **Gumbel (Extreme Value Type I)** distribution to annual maxima of:
 
@@ -9,7 +10,7 @@ I got the idea for this project after watching the Veritasium video on extreme e
 
 and uses the fits to:
 
-1. draw Gumbel probability plots (observed annual maxima vs the reduced variate −ln(−ln P))
+1. draw Gumbel probability plots (observed annual maxima vs the reduced variate -ln(-ln P))
 2. estimate the 2, 5, 10, 20 and 50-year return levels for wind speed and wave height
 3. estimate the probability that both the wind and the wave records are beaten in the same year, assuming the two are independent
 
@@ -18,7 +19,7 @@ and uses the fits to:
 - For each year, take the maximum reading. Readings above physically plausible limits (wind ≥ 50 m/s, Hmax ≥ 15 m) are treated as sensor errors and removed first; `9999` is the missing-value code in the raw files.
 - Sort the n annual maxima from smallest to largest and give the i-th one the non-exceedance probability P = i / (n + 1) (Weibull plotting position).
 - Return period: T = 1 / (1 − P).
-- Fit a straight line of annual maximum against −ln(−ln P) by least squares. The intercept and slope are the Gumbel location and scale.
+- Fit a straight line of annual maximum against -ln(-ln P) by least squares. The intercept and slope are the Gumbel location and scale.
 
 ## Data
 
